@@ -34,16 +34,16 @@ jobs:
 
       - name: Make gradlew executable
         run: chmod +x android/gradlew
-
+        
       - name: Build signed APK
         run: |
           cd android
           ./gradlew assembleRelease \
-            -Pandroid.injected.signing.store.file=upload.jks \
+            -Pandroid.injected.signing.store.file=$(pwd)/app/upload.jks \
             -Pandroid.injected.signing.store.password=android \
             -Pandroid.injected.signing.key.alias=upload \
             -Pandroid.injected.signing.key.password=android
-
+      
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
