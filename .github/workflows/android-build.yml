@@ -20,10 +20,8 @@ jobs:
 
       - name: Sync Capacitor
         run: |
-        - name: Sync Capacitor
-        run: |
-         npm install @capacitor/cli @capacitor/android --save-dev
-         npx cap sync android
+          npm install @capacitor/cli @capacitor/android --save-dev
+          npx cap sync android
 
       - uses: actions/setup-java@v4
         with:
